@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0  # You can use a specific version like mysql:5.7
+    container_name: my_render_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: viswas  # CHANGE THIS TO A SECURE PASSWORD
+      MYSQL_DATABASE: Tracking           # Optional: create a default database
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql  # <- This named volume is VITAL for data persistence
+
+volumes:
+  mysql_data:  # Declares the named volume
